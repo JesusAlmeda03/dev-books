@@ -1,11 +1,40 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const books = await getCollection('books');
 ---
 
 <Layout>
-	<Welcome />
+	<div class="container mx-auto px-4 py-8">
+		<h1 class="text-4xl font-bold mb-8 text-center">Libros de Desarrollo</h1>
+		
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+			{books.map((book) => (
+				<div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+					<h2 class="text-2xl font-bold mb-2 text-gray-800">{book.data.title}</h2>
+					<p class="text-gray-600 text-sm mb-3">Por {book.data.author}</p>
+					<p class="text-gray-500 text-sm mb-4">⏱️ {book.data.readtime} min</p>
+					<p class="text-gray-700 mb-6">{book.data.description}</p>
+					
+					<div class="flex gap-3 mt-auto">
+						<a 
+							href={book.data.buy.spain} 
+							target="_blank"
+							class="flex-1 bg-blue-500 hover:bg-blue-600 text-white text-center py-2 px-4 rounded transition-colors"
+						>
+							🇪🇸 España
+						</a>
+						<a 
+							href={book.data.buy.mexico} 
+							target="_blank"
+							class="flex-1 bg-green-500 hover:bg-green-600 text-white text-center py-2 px-4 rounded transition-colors"
+						>
+							🇲🇽 México
+						</a>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
 </Layout>
